@@ -1,6 +1,6 @@
 [HOME](../../TemplateVM/wiki/home)  
   
-[Return to the RodcServer](./home)  
+[Return to the Samba-AD](./home)  
   
 ### RedHat10/RodcServer.  
   
