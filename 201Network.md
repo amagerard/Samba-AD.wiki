@@ -1,6 +1,6 @@
 [HOME](../../TemplateVM/wiki/home)  
   
-[Return to the list of private](./home)  
+[Return to the RodcServer](./home)  
   
 ### RedHat10/RodcServer.  
   
