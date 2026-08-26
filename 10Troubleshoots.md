@@ -6,7 +6,7 @@
 |[01- Network](./01Network)|[02- SambaAD ](./02SambaAD)|[03- PdnsRecursor](./03PdnsRecursor)|[04- Settings](./04Settings)|[05- Maintenance](./05Maintenance)|  
 |:---|:---|:---|:---|:---|  
 |[06- SecondaryAD](./06SecondaryAD)|[07- Samba-tool](./07Samba-tool)|[08- Selinux](./08Selinux)|[09- GnomeShell](./09GnomeShell)|10- Troubleshoots|  
-|[11- Antivirus](./11Antivirus)|||||  
+
   
   
   
