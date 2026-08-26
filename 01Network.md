@@ -23,9 +23,8 @@ Selinux must be and will always be  "permissive".
 ```  
   
 __Important__.  
-You need a Windows 11 Pro or LTSC computer to administer SambaAD.  
+You need a Windows 11 Pro to administer SambaAD.  
 This computer must be integrated into the domain.  
-`https://archive.org/details/windows-11-iot-enterprise-ltsc-2024`  
   
 For this example.  
 Name AD server: `thot.dw.learn.lan`  
