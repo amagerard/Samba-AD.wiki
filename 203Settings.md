@@ -4,10 +4,10 @@
   
 ### RedHat10/RodcServer.  
   
-|[01- Network](./201Network)|[02- RodcServer](./202RodcServer)|03- Settings|[04- Skms](./204Skms)|  
+|[01- Network](./201Network)|[02- RodcServer](./202RodcServer)|03- Settings||  
 |:---|:---|:---|:---|  
-|[05- Software](./205Software)|[06- UsersShare](./206UsersShare)|[07- TeacherShare](./207TeacherShare)|[08 -UsbStorage](./208UsbStorage)|  
-|[09- GPO](./209GPO)|[10- GnomeShell](./210GnomeShell)|[11- TroubleShoots](./211Troubleshoots)|[12- Selinux](./212Selinux) |  
+|[05- Software](./205Software)|[06- UsersShare](./206UsersShare)||[08 -UsbStorage](./208UsbStorage)|  
+||[10- GnomeShell](./210GnomeShell)|[11- TroubleShoots](./211Troubleshoots)|[12- Selinux](./212Selinux) |  
 # 4. Settings.  
   
 ## 4.2 Security.  
