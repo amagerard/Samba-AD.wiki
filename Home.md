@@ -13,8 +13,4 @@
 |[05- Software](./205Software)|[06- UsersShare](./206UsersShare)||[08 -UsbStorage](./208UsbStorage)|  
 ||[10- GnomeShell](./210GnomeShell)|[11- TroubleShoots](./211Troubleshoots)|[12- Selinux](./212Selinux) |  
   
-### RedHat10/other/Services.    
-  
-|[1- Network](./301Network)||[3- Kiwix](./303Kiwix)|[4- YaCy](./304Yacy)|[5- Etherpad](./305Etherpad)|  
-|:---|:---|:---|:---|:---|  
-|||||[10- Https](./310Https) |  
+
