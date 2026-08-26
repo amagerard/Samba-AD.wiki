@@ -17,5 +17,4 @@ Red Hat 10.
   
 - New installation Samba 4.24 without shares.  
 - Add RODC File server with shares.  
-- Add Educpedia	 Web server.  
 - The OS on the computers is Windows 11 pro 25H2.  
