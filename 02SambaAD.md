@@ -1,6 +1,6 @@
 [HOME](../../TemplateVM/wiki/home)  
   
-[Return to Return to SambAD](./home)  
+[Return to SambAD](./home)  
   
 ### RedHat10/Educpedia/sambaAD.  
   
