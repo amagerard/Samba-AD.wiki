@@ -1,6 +1,6 @@
 [HOME](../../TemplateVM/wiki/home)  
   
-[Return to the list of private](./home)  
+[Return to the Samba-AD](./home)  
   
 ### RedHat10/RodcServer.  
   
