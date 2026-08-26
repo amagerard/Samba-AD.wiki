@@ -1,6 +1,6 @@
 [HOME](../../TemplateVM/wiki/home)  
-  
-[Return to the list of private](./home)  
+
+[Return to SambAD](./home)  
   
 ### RedHat/Educpedia/sambaAD.  
 |[01- Network](./01Network)|[02- SambaAD ](./02SambaAD)|[03- PdnsRecursor](./03PdnsRecursor)|[04- Settings](./04Settings)|[05- Maintenance](./05Maintenance)|  
