@@ -295,7 +295,7 @@ Before changing the password, check that the replication works with all DCs:
 `samba-tool drs replicate thot-secondary  thot  dc=dw,dc=learn,dc=lan`  
   
 Retrieving the KRBTGT password change script for Samba version.  
-Example: Samba 4-23.  
+Example: Samba 4-25.  
 `cd /root`  
 ```  
 # Samba 4.25  
