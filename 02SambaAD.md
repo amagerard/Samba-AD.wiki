@@ -410,7 +410,7 @@ This creates a "Program Files" folder.
 Navigate within this folder to "PolicyDefinitions".  
 Note the path using the `pwd` command.  
 "~/admx/Program Files/Microsoft Group Policy/Windows 11 Sep 2025 Update (25H2)/PolicyDefinitions"  
-Note: The `~` represents `/root` if you are logged in as root.  
+Note: The `~` represents `/root` if you are logged in as root with `sudo su`.  
   
 4- Copy the ADMX files to `/var/lib/samba/sysvol/dw.learn.lan/Policies`.  
   
