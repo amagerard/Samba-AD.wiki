@@ -91,7 +91,7 @@ ports=88,135,389,445,464,636,3268,3269,50000:51000,49152:65535/tcp|88,389,464/ud
   
 [MS-RPC]  
 title=MS-RPC  
-description=protocole microsoft  
+description=Microsoft protocol  
 ports=49152:65535/tcp  
 ```  
 `ufw reload`  
