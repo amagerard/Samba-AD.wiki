@@ -38,6 +38,10 @@ It is possible to convert an old recursor.conf (pdns-recursor 4.8.9) configurati
   
 `cp /etc/pdns-recursor/recursor.conf  /etc/pdns-recursor/recursor.conf_ori`  
 `vi /etc/pdns-recursor/recursor.conf`  
+
+Modify only the lines.  
+Pay attention to line indentation.   
+
 ```  
 ...  
 ##### IP addresses to listen on, separated by spaces or commas. Also accepts ports.  
