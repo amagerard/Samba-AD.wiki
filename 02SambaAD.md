@@ -29,7 +29,7 @@ Add these lines.
 ```  
 [tis-samba]  
 name=tis-samba  
-baseurl=https://samba.tranquil.it/redhat10/samba-4.24/  
+baseurl=https://samba.tranquil.it/redhat10/samba-4.25/  
 gpgcheck=1  
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-10  
 ```  
