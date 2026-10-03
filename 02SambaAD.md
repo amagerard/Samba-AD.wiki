@@ -119,7 +119,7 @@ Enable Samba so that it starts automatically at the next reboot.
 `systemctl enable --now samba`  
 `systemctl status samba`  
   
-Restart the machine.  
+Restart the server.  
 `reboot`  
   
 Check samba AD.  
