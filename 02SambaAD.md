@@ -430,16 +430,20 @@ Change own PolicyDefinitions.
 `chown -R "DW.LEARN\domain admins:DW.LEARN\domain admins" PolicyDefinitions`  
   
 Check all Domain Controller.  
-systemctl stop samba  
-samba-tool dbcheck  
+`systemctl stop samba`  
+
+`samba-tool dbcheck`  
 If error  
-samba-tool dbcheck --cross-ncs --fix --yes  
-samba-tool ntacl sysvolcheck  
+samba-tool dbcheck --cross-ncs --fix --yes`
+  
+`samba-tool ntacl sysvolcheck`  
 if error  
-samba-tool ntacl sysvolreset  
+`samba-tool ntacl sysvolreset`  
   
 Start all Domain Controller  
 `systemctl start samba`  
+
+If you have a secondary controller.  
 `systemctl start tis-sysvolsync`  
 `systemctl start tis-sysvolacl`  
   
@@ -447,9 +451,8 @@ tis-sysvolacl does not restore the correct permissions on the PolicyDefinitions 
 On the secondary server.  
 Change own PolicyDefinitions.  
 `cd /var/lib/samba/sysvol/dw.learn.lan/Policies/`  
-`chown -R "DW.LEARN\domain admins" PolicyDefinitions`  
-  
-  
+`chown -R "DW.LEARN\domain admins:DW.LEARN\domain admins" PolicyDefinitions`  
+ 
 5- Edit a gpo.  
 Open group policy management editor.  
 Computer Congiguration.  
