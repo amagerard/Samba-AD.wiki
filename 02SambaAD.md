@@ -335,10 +335,10 @@ Remove user from a group.
 `samba-tool group removemembers cats bigcatop`  
   
 Delete group.  
-`samba-tool group delete catsAjouter un enregistrement PTR manuellement avec samba-tool`  
+`samba-tool group delete cats`  
   
 Delete user.  
-`samba-tool user delete  bigcAjouter un enregistrement PTR manuellement avec samba-toolatop`  
+`samba-tool user delete  bigcatop`  
   
 Delete computer.  
 `samba-tool computer delete <computer>`  
