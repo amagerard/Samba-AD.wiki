@@ -298,7 +298,7 @@ Retrieving the KRBTGT password change script for Samba version.
 Example: Samba 4-23.  
 `cd /root`  
 ```  
-# Samba 4.23  
+# Samba 4.25  
 wget https://gitlab.com/samba-team/samba/raw/v4-25-stable/source4/scripting/devel/chgkrbtgtpass  
 ```  
 Then run the script that was previously retrieved:  
