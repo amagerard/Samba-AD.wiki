@@ -299,7 +299,7 @@ Example: Samba 4-23.
 `cd /root`  
 ```  
 # Samba 4.23  
-wget https://gitlab.com/samba-team/samba/raw/v4-23-stable/source4/scripting/devel/chgkrbtgtpass  
+wget https://gitlab.com/samba-team/samba/raw/v4-25-stable/source4/scripting/devel/chgkrbtgtpass  
 ```  
 Then run the script that was previously retrieved:  
 `python3 chgkrbtgtpass`  
