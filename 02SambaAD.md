@@ -335,14 +335,24 @@ Remove user from a group.
 `samba-tool group removemembers cats bigcatop`  
   
 Delete group.  
-`samba-tool group delete cats`  
+`samba-tool group delete catsAjouter un enregistrement PTR manuellement avec samba-tool`  
   
 Delete user.  
-`samba-tool user delete  bigcatop`  
+`samba-tool user delete  bigcAjouter un enregistrement PTR manuellement avec samba-toolatop`  
   
 Delete computer.  
 `samba-tool computer delete <computer>`  
-  
+
+Create Reverse Lookup Zones.  
+Example:   
+Samba server : thot.dw.learn.lan  192.168.40.47  
+Forward Lookup Zones: 192.168.40.0/24  
+Reverse Lookup Zone : 40.168.192.in-addr.arpa  
+First create Reverse Lookup zone.  
+`samba-tool dns zonecreate 192.168.40.47 40.168.192.in-addr.arpa -U administrator`   
+Then add 192.168.40.47 thot.dw.learn.lan.  
+`samba-tool dns add  192.168.40.47 40.168.192.in-addr.arpa 47  PTR thot.dw.learn.lan. -U administrator`  
+
 ### 2.5.2 DCs.  
 Samba-tool is the only way to manage a secondary SambaAd server.  
 A prerequisite on Microsoft's AD server training is recommended.  
