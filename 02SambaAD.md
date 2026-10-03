@@ -393,7 +393,7 @@ cd /tmp
   
  `https://learn.microsoft.com/en-us/troubleshoot/windows-client/group-policy/create-and-manage-central-store`  
   
-ADMX files for version 24H2.  
+ADMX files for version 25H2.  
   
  `mkdir  /root/admx`  
 `cd /root/admx`  
