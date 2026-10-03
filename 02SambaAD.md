@@ -458,6 +458,7 @@ Open group policy management editor.
 Computer Configuration.  
 policies.  
 Administration templates.  
+Wait a little while for them to appear.  
   
 ## 2.7 DNS.  
 It is no longer possible to recover a dynamic computer record.  
