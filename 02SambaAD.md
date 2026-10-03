@@ -14,7 +14,7 @@
  # 2. SambaAD.  
 ## 2.1 Repository.  
 The installation made by `samba.tranquil.it`.  
-It's version 4.24 July 08, 2026.  
+It's version 4.25 September 25, 2026.  
 `https://samba.tranquil.it/redhat10/`  
 The documentation is on the site.  
 `https://samba.tranquil.it/doc/en/samba_config_server-server_install_samba_redhat.html`  
