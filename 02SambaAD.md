@@ -423,7 +423,7 @@ If you have not created any GPOs, the PolicyDefinitions folder does not exist.
 `mv /var/lib/samba/sysvol/dw.learn.lan/Policies/PolicyDefinitions  /root/admx/PolicyDefinitions_old`  
   
 Only fsmo Domain controller.  
-`samba-tool gpo admxload -U administrator --admx-dir="/root/admx/Program Files/Microsoft Group Policy/Windows 11 Sep 2024 Update (24H2)/PolicyDefinitions"`  
+`samba-tool gpo admxload -U administrator --admx-dir="/root/admx/Program Files/Microsoft Group Policy/Windows 11 Sep 2025 Update (25H2)/PolicyDefinitions"`  
   
 Change own PolicyDefinitions.  
 `cd /var/lib/samba/sysvol/dw.learn.lan/Policies/`  
