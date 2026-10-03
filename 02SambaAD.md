@@ -455,7 +455,7 @@ Change own PolicyDefinitions.
  
 5- Edit a gpo.  
 Open group policy management editor.  
-Computer Congiguration.  
+Computer Configuration.  
 policies.  
 Administration templates.  
   
