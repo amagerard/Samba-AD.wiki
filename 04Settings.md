@@ -138,6 +138,8 @@ Email Address []:support@dw.learn.lan
 ```  
 __Generate SSL certificate with self signed CA__.  
 [See chapter 6.2.2.2: Server configuration for future CSR requests for the settings of the openssl.cnf file.](../../TemplateVM/wiki/106Certificates)  
+
+`cp /etc/pki/tls/openssl.cnf_ecc  /etc/pki/tls/openssl.cnf`  
   
 `openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/thot-ecc.crt -in /etc/ssl/certs/thot-ecc.csr`  
   
