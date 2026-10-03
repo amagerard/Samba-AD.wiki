@@ -69,6 +69,9 @@ Apply the new network configuration.
  `ifconfig eth0 0.0.0.0`  
  `systemctl restart NetworkManager`  
  `ifconfig eth0`  
+
+Restart the server.  
+`reboot`  
   
 Update.  
   
