@@ -414,9 +414,10 @@ Note: The `~` represents `/root` if you are logged in as root with `sudo su`.
   
 4- Copy the ADMX files to `/var/lib/samba/sysvol/dw.learn.lan/Policies`.  
   
-Before on all Domain controller.  
+If you have a secondary domain controller, perform the operation on all domain controllers.  
 `systemctl stop tis-sysvolsync`  
 `systemctl stop tis-sysvolacl`  
+
 Replace  old  PolicyDefinitions folder.  
 `mv /var/lib/samba/sysvol/dw.learn.lan/Policies/PolicyDefinitions  /root/admx/PolicyDefinitions_old`  
   
