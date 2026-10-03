@@ -352,6 +352,9 @@ First create Reverse Lookup zone.
 `samba-tool dns zonecreate 192.168.40.47 40.168.192.in-addr.arpa -U administrator`   
 Then add 192.168.40.47 thot.dw.learn.lan.  
 `samba-tool dns add  192.168.40.47 40.168.192.in-addr.arpa 47  PTR thot.dw.learn.lan. -U administrator`  
+Zones verification.  
+`samba-tool dns zonelist thot.dw.learn.lan   -U administrator`   
+
 
 ### 2.5.2 DCs.  
 Samba-tool is the only way to manage a secondary SambaAd server.  
