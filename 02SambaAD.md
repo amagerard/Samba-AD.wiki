@@ -461,7 +461,9 @@ Administration templates.
 Wait a little while for them to appear.  
   
 ## 2.7 DNS.  
-It is no longer possible to recover a dynamic computer record.  
+There is a bug with dynamic DNS registration if you accidentally remove a computer from the domain.  
+
+It is no longer possible to recover a dns dynamic computer record.  
 The solution is to manually create a computer record and then delete it.  
   
 Example :  
