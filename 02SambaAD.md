@@ -419,6 +419,7 @@ If you have a secondary domain controller, perform the operation on all domain c
 `systemctl stop tis-sysvolacl`  
 
 Replace  old  PolicyDefinitions folder.  
+If you have not created any GPOs, the PolicyDefinitions folder does not exist.  
 `mv /var/lib/samba/sysvol/dw.learn.lan/Policies/PolicyDefinitions  /root/admx/PolicyDefinitions_old`  
   
 Only fsmo Domain controller.  
@@ -426,9 +427,7 @@ Only fsmo Domain controller.
   
 Change own PolicyDefinitions.  
 `cd /var/lib/samba/sysvol/dw.learn.lan/Policies/`  
-`chown -R "DW.LEARN\domain admins" PolicyDefinitions`  
-  
-  
+`chown -R "DW.LEARN\domain admins:DW.LEARN\domain admins" PolicyDefinitions`  
   
 Check all Domain Controller.  
 systemctl stop samba  
