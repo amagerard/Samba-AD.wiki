@@ -185,7 +185,7 @@ Reconfigure the firewall.
 ```  
 [SRVADS]  
 title=SRVADS  
-description=Firewall access Educpedia  
+description=Firewall access srvads 
 ports=88,135,389,445,464,636,3268,3269,50000:50500/tcp|88,389,464/udp  
 ```  
 Delete SRVADS.  
