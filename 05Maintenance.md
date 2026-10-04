@@ -34,8 +34,6 @@ samba-tool ntacl sysvolcheck
 ```  
 `rsync  -avAX  /var/lib/samba /root/backup_samba_20261004/`  
   
-`systemctl start samba`  
-  
 `dnf update`  
   
 Re-check Samba-AD  
