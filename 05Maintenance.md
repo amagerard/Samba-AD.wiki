@@ -56,6 +56,8 @@ systemctl start samba
 ```  
   
 ## 5.2 Backup and restore with tar.  
+Samba server is down.   
+
 Backup.  
 `cd /var/lib`  
 `tar --acls -cvzf /home/teacher/my-samba-backup.tar samba`  
