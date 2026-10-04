@@ -57,6 +57,7 @@ systemctl start samba
   
 ## 5.2 Backup and restore with tar.  
 Samba server is down.   
+My home folder is teacher.  
 
 Backup.  
 `cd /var/lib`  
