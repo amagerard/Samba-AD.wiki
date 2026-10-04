@@ -32,7 +32,7 @@ samba-tool ntacl sysvolreset
 samba-tool dbcheck  
 samba-tool ntacl sysvolcheck  
 ```  
-`rsync  -avAX  /var/lib/samba /root/backup_samba_20250321/`  
+`rsync  -avAX  /var/lib/samba /root/backup_samba_20261004/`  
   
 `systemctl start samba`  
   
