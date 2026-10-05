@@ -10,17 +10,6 @@
   
   
 # 4. Settings.  
-
-## 4.1 Relative Identifier(RID).  
-Add in smb.conf.  
-`vi /etc/samba/smb.conf`  
-```  
-[global]  
-      # Range for your Active Directory domain with the rid backend
-      idmap config DW.LEARN.LAN : backend = rid
-      idmap config DW.LEARN.LAN : range = 100000-999999
-
-```  
  
 ## 4.2 Security.  
 `https://samba.tranquil.it/doc/en/samba_advanced_methods/samba_active_directory_higher_security_tips.html`  
