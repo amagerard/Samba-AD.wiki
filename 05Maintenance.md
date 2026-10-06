@@ -136,7 +136,21 @@ NT Authority\system:x:3000002:
 ```  
 NT Authority\authenticated users:x:3000015:  
 ```  
+`getent group "BUILTIN\administrators"`  
+```  
 
+Be careful not to confuse the Administrators groups.  
+
+BUILTIN\administrators:x:3000000:
+```  
+`getent group "DW.LEARN\administrators" `  
+```  
+DW.LEARN\administrators:x:3000081:
+```  
+
+
+
+  
 
 
 
