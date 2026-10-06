@@ -135,6 +135,12 @@ Domain: `dw.learn.lan`
 ```  
 NT Authority\system:x:3000002:
 ```  
+`getent group "NT Authority\authenticated users"`  
+```  
+NT Authority\authenticated users:x:3000015:  
+```  
+
+
 
 
 
