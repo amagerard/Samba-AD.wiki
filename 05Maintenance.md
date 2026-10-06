@@ -69,8 +69,58 @@ Restore.
   
 The tar --acls command keeps the ACLS if the restore is on the server  
 but does not keep the ACLS if the restore is on another server.  
-  
+  ldbedit -H /var/lib/samba/private/idmap.ldb- CN=CONFIG
 The tar --acls command keeps the ACLS for another server  if  the server is stopped .  
 You must start the server from a Live CD Almalinux.  
 Then mount the server partitions and use the tar --acls command for backups.  
-  
+
+## 5.7 list groups.  
+Example.  
+Samba ad server: 192.168.40.47  
+Domain: `dw.learn.lan`  
+
+`net rpc group -S 192.168.40.47 -U administrator`  
+```  
+Password for [DW.LEARN\administrator]:
+Read-only Domain Controllers
+Enterprise Read-only Domain Controllers
+Group Policy Creator Owners
+Domain Controllers
+Domain Guests
+Domain Users
+Schema Admins
+Enterprise Admins
+Domain Computers
+Protected Users
+DnsUpdateProxy
+Domain Admins
+Cert Publishers
+RAS and IAS Servers
+Allowed RODC Password Replication Group
+Denied RODC Password Replication Group
+DnsAdmins
+Administrators
+Users
+Guests
+Account Operators
+Server Operators
+Print Operators
+Backup Operators
+Replicator
+Pre-Windows 2000 Compatible Access
+Remote Desktop Users
+Network Configuration Operators
+Incoming Forest Trust Builders
+Performance Monitor Users
+Performance Log Users
+Windows Authorization Access Group
+Terminal Server License Servers
+Distributed COM Users
+IIS_IUSRS
+Cryptographic Operators
+Event Log Readers
+Certificate Service DCOM Access
+```  
+
+
+
