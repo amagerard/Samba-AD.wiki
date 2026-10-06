@@ -121,6 +121,11 @@ Cryptographic Operators
 Event Log Readers
 Certificate Service DCOM Access
 ```  
+`id "DW.LEARN\Users"`  
+```  
+uid=3000026(DW.LEARN\users) gid=3000026(DW.LEARN\users) groups=3000026(DW.LEARN\users)
+```  
+
 
 
 
