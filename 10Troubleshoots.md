@@ -12,9 +12,9 @@
   
 # 10. Troubleshoots.  
   
-## July 20,2026.  
+## oct 06,2026.  
 Red Hat 10.  
   
-- New installation Samba 4.24 without shares.  
+- New installation Samba 4.25 without shares.  
 - Add RODC File server with shares.  
-- The OS on the computers is Windows 11 pro 25H2.  
+- The OS on the computers is Windows 11 pro 24H2.  
