@@ -137,14 +137,15 @@ NT Authority\system:x:3000002:
 NT Authority\authenticated users:x:3000015:  
 ```  
 
-Be careful not to confuse the Administrators groups.  
+## 5.9 Be careful not to confuse the BUILTIN with the Domain.  
 
 `getent group "BUILTIN\administrators"`  
 ```  
 BUILTIN\administrators:x:3000000:
 ```  
 `getent group "DW.LEARN\administrators" `  
-```  
+```  Be careful not to confuse the Administrators groups.  
+
 DW.LEARN\administrators:x:3000081:
 ```  
 
