@@ -10,6 +10,8 @@
   
   
 # 4. Settings.  
+## 4.1 Disable winbind.  
+`systemctl mask winbind`  
  
 ## 4.2 Security.  
 `https://samba.tranquil.it/doc/en/samba_advanced_methods/samba_active_directory_higher_security_tips.html`  
