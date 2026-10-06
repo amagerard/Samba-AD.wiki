@@ -74,7 +74,7 @@ The tar --acls command keeps the ACLS for another server  if  the server is stop
 You must start the server from a Live CD Almalinux.  
 Then mount the server partitions and use the tar --acls command for backups.  
 
-## 5.7 list groups.  
+## 5.7 list of groups.  
 Example.  
 Samba ad server: 192.168.40.47  
 Domain: `dw.learn.lan`  
