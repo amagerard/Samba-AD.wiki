@@ -127,9 +127,6 @@ uid=3000026(DW.LEARN\users) gid=3000026(DW.LEARN\users) groups=3000026(DW.LEARN\
 ```  
 
 ## 5.8 Groups that aren't visible.  
-Example.  
-Samba ad server: 192.168.40.47  
-Domain: `dw.learn.lan`  
 
 `getent  group "NT Authority\system"`  
 ```  
