@@ -12,7 +12,7 @@
   
 # 10. Troubleshoots.  
   
-## oct 06,2026.  
+## Oct 06,2026.  
 Red Hat 10.  
   
 - New installation Samba 4.25 without shares.  
