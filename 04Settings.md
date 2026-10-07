@@ -421,7 +421,7 @@ Display blocked IP addresses:
 `fail2ban-client status samba`  
   
   
-## 4.6 Auditing access to SYSVOL and NetLogon directories.  
+## 4.5 Auditing access to SYSVOL and NetLogon directories.  
   
 Add in `/etc/samba/smb.conf`:  
 `vi /etc/samba/smb.conf`  
@@ -448,4 +448,30 @@ vfs objects = dfs_samba4, acl_xattr, full_audit
 read only = No  
 ```  
 `systemctl restart samba`  
+
+## 4.6 Idmap config range.   
+In a Samba Active Directory (AD) setup,   
+you must never set idmap config parameters on an Active Directory Domain Controller (DC),  
+because a Samba DC manages its own internal database and handles ID mapping natively.  
+`https://wiki.samba.org/index.php/Idmap_config_ad`   
+
+However, I'm encountering an error message when starting Samba.   
+It might be a bug in version 4.25.  
+
+My solution is to set the default backend for generic domains in the smb.conf file.   
+
+If you don't get an error message when starting Samba, you don't need to do this.  
+
+`vi /etc/samba/smb.conf`  
+```  
+[global]
+# Default backend (usually tdb) for the generic domain (*) and BUILTIN objects
+       idmap config * : backend = tdb
+       idmap config * : range = 3000000-9999999
+```   
+  
+
+
+
+  
   
