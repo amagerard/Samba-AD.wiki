@@ -455,7 +455,7 @@ you must never set idmap config parameters on an Active Directory Domain Control
 because a Samba DC manages its own internal database and handles ID mapping natively.  
 `https://wiki.samba.org/index.php/Idmap_config_ad`   
 
-However, I'm encountering an error message when starting Samba.   
+However, I am encountering an error message related to Samba when starting the domain controller.  
 It might be a bug in version 4.25.  
 
 My solution is to set the default backend for generic domains in the smb.conf file.   
