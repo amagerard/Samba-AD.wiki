@@ -12,7 +12,7 @@
   
 # 11. TroubleShoots.  
 ## October 8,2026 Samba-tool.
-Do not use `samba-tool dbcheck --fix` command.   
+Do not use `samba-tool dbcheck --cross-ncs --fix --yes` command.   
 You will still encouters errors.  
   
  ## July 27, 2026 Demote RodcServer.  
