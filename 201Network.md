@@ -72,6 +72,9 @@ Apply the new network configuration.
  `ifconfig eth0 0.0.0.0`  
  `systemctl restart NetworkManager`  
  `ifconfig eth0`  
+
+Restart the server.  
+`reboot`  
   
 Update.  
   
@@ -81,7 +84,7 @@ RedHat may ask you to make a new subscription.
 `dnf  update`  
   
   
-Restart.  
+Restart the server.  
 `reboot`  
   
 ## 1.3 Firewall.  
