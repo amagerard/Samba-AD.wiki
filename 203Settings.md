@@ -58,6 +58,43 @@ Domain name: `dw.learn.lan`
   
 All servers in the domain have the same CA.  
 You must download CA-ecc.crt and CA-ecc.key from the thot server to the aoles server.  
+
+Thot server : 192.168.40.47  
+Aoles server : 192.168.60.49   
+
+Thot server :  
+Disable firewall.  
+`ufw disable`  
+
+Aoles server :   
+Permit root from thot server.  
+Disable PubkeyAuthentication.  
+`vi /etc/ssh/sshdconfig`   
+```  
+AllowUsers <your user>  root@192.168.40.47  
+PubkeyAuthentication no
+PasswordAuthentication yes
+```  
+Restart ssh.  
+`systemctl restart sshd`  
+
+Thot server :  
+`scp /etc/pki/tls/certs/CA-ecc.crt  root@192.168.60.49:/etc/pki/tls/certs/CA-ecc.crt`  
+`scp /etc/pki/tls/private/CA-ecc.key root@192.168.60.49:/etc/pki/tls/private/CA-ecc.crt`   
+Enable firewall.  
+`ufw enable`   
+
+Aoles server:  
+Disable root from thot server.   
+Enable PubkeyAuthentication.  
+`vi /etc/ssh/sshdconfig`   
+```  
+AllowUsers <your user>   
+PubkeyAuthentication yes
+PasswordAuthentication no
+```  
+Restart ssh.  
+`systemctl restart sshd`  
   
 I need:  
 /etc/ssl/private/CA-ecc.key (already created from thot server).  
