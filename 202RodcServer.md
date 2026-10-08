@@ -151,7 +151,7 @@ passwd:     files  systemd winbind
 shadow:     files  systemd winbind  
 group:      files  systemd winbind  
 ```  
-### 2.2.4 Disable netlogon and sysvol share.  
+### 2.2.4 Disable netlogon and sysvol shares.  
 `vi /etc/samba/smb.conf`  
 ```  
 [sysvol]
@@ -176,13 +176,7 @@ Edit smb.conf.
       vfs objects = dfs_samba4, acl_xattr  
       map acl inherit = yes  
       store dos attributes = yes  
-  
-     # allow users  and group  from trusted domains  
-      winbind enum users = yes  
-      winbind enum groups = yes  
-  
-     # enable Group Policy application in winbind  
-     # apply group policies = yes  
+     
 ```  
   
 Restart samba service.  
