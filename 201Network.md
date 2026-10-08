@@ -108,7 +108,7 @@ ports=49152:65535/tcp
 `ufw allow OUT RODCSERVER`  
   
 Find your users network.  
-Example: `192.168.80.0/24'  
+Example: `192.168.80.0/24`  
   
 `ufw allow out from 192.168.60.49 to 192.168.80.0/24 app MS-RPC`  
   
