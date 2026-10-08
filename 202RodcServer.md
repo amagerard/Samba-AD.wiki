@@ -151,10 +151,14 @@ passwd:     files  systemd winbind
 shadow:     files  systemd winbind  
 group:      files  systemd winbind  
 ```  
-### 2.2.4 Disable netlogon share.  
+### 2.2.4 Disable netlogon and sysvol share.  
 `vi /etc/samba/smb.conf`  
 ```  
-#[netlogon]  
+[sysvol]
+#       path = /var/lib/samba/sysvol
+#       read only = No
+
+[netlogon]  
 #       path = /var/lib/samba/sysvol/dw.learn.lan/scripts  
 #       read only = No  
 ```  
