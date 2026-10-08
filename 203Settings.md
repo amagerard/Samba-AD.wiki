@@ -118,7 +118,9 @@ Email Address []:support@dw.learn.lan
 ```  
 __Generate SSL certificate with self signed CA__.  
 [See chapter 6.2.2.2: Server configuration for future CSR requests for the settings of the openssl.cnf file.](../../TemplateVM/wiki/106Certificates)  
-  
+
+`cp /etc/pki/tls/openssl.cnf_ecc /etc/pki/tls/openssl.cnf`  
+ 
 `openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/aoles-ecc.crt -in /etc/ssl/certs/aoles-ecc.csr`  
   
 ```  
@@ -149,14 +151,16 @@ password hash userPassword schemes = CryptSHA256 CryptSHA512
 ### 4.2.7 Limiting kerberos cipher suites.  
 Edit krb5.conf.  
 `vi /etc/krb5.conf`  
-Add these lines in  
+Add these lines in tle end.  
 ```  
 [libdefaults]  
 allow_weak_crypto = false  
 permitted_enctypes = aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96 camellia256-cts-cmac camellia128-cts-cmac  
 ```  
+
+  
+### 4.2.8 Restart samba.  
+`systemctl restart samba`  
+
 Check administrator password.  
 `kinit administrator`  
-  
- ### 4.2.8 Restart samba.  
- `systemctl restart samba`  
