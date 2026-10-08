@@ -164,3 +164,6 @@ permitted_enctypes = aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96 camellia256
 
 Check administrator password.  
 `kinit administrator`  
+`klist`  
+`kdestroy`  
+
