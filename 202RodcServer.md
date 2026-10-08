@@ -18,7 +18,7 @@ The rodc server correctly retrieves the UID and GID of Samba Ad users and groups
   
 ## 2.1 Repository.  
 The installation made by `samba.tranquil.it`.  
-It's version 4.24 May, 2026.  
+It's version 4.25 September, 2026.  
 `https://samba.tranquil.it/redhat10/`  
 The documentation is on the site.  
 `https://samba.tranquil.it/doc/en/samba_config_server-server_rodc_redhat.html`  
@@ -33,7 +33,7 @@ Add these lines.
 ```  
 [tis-samba]  
 name=tis-samba  
-baseurl=https://samba.tranquil.it/redhat10/samba-4.24/  
+baseurl=https://samba.tranquil.it/redhat10/samba-4.25/  
 gpgcheck=1  
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-TISSAMBA-10  
 ```  
@@ -93,7 +93,7 @@ Make a backup of krb5.conf.
 `cp /etc/krb5.conf /etc/krb5.conf_ori`  
   
 Erase krb5.conf.  
-`> krb5.conf`  
+`> /etc/krb5.conf`  
   
 Edit   krb5.conf.  
 `vi /etc/krb5.conf`  
@@ -152,6 +152,7 @@ shadow:     files  systemd winbind
 group:      files  systemd winbind  
 ```  
 ### 2.2.4 Disable netlogon share.  
+`vi /etc/samba/smb.conf`  
 ```  
 #[netlogon]  
 #       path = /var/lib/samba/sysvol/dw.learn.lan/scripts  
@@ -182,28 +183,18 @@ Edit smb.conf.
   
 Restart samba service.  
 ` systemctl restart samba`  
-  
-  
-View users and groups provided by Samba.  
-`getent passwd`  
+
+Find builtin group.  
+`id "builtin\administrators"`   
 ```  
-DW.LEARN\administrator:*:0:100::/home/DW.LEARN/administrator:/bin/false  
-DW.LEARN\guest:*:3000003:3000004::/home/DW.LEARN/guest:/bin/false  
-DW.LEARN\krbtgt:*:3000021:100::/home/DW.LEARN/krbtgt:/bin/false  
+uid=3000000(BUILTIN\administrators) gid=3000000(BUILTIN\administrators) groups=3000000(BUILTIN\administrators)  
 ```  
-  
-`getent group`  
+Find domain group.  
+`id "DW.LEARN\administrators"`  
 ```  
-BUILTIN\print operators:x:3000028:  
-BUILTIN\backup operators:x:3000029:  
-BUILTIN\replicator:x:3000030:  
-BUILTIN\pre-windows 2000 compatible access:x:3000015:  
-BUILTIN\remote desktop users:x:3000031:  
-BUILTIN\network configuration operators:x:3000032:  
-BUILTIN\incoming forest trust builders:x:3000033:  
-BUILTIN\performance monitor users:x:3000034:  
-...  
+uid=3000017(DW.LEARN\administrators) gid=3000017(DW.LEARN\administrators) groups=3000017(DW.LEARN\administrators)   
 ```  
+
 Find security group.  
 `id "NT Authority\authenticated users"`  
 ```  
