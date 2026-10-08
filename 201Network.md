@@ -25,10 +25,13 @@ This computer must be integrated into the domain.
   
   
 For this example.  
+The RODC server is not located on the same network as the domain controllers.  
+
 Name FileServer: `aoles.dw.learn.lan`  
 Ip AD server: `192.168.60.49/24`  
 gateway: `192.168.60.254`  
 Domain name: `dw.learn.lan`  
+
   
 ## 1.2 Network.  
   
