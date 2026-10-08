@@ -168,14 +168,14 @@ Edit smb.conf.
 `vi /etc/samba/smb.conf`  
 ```  
 [global]  
- # Windows ACLs  
-      acl_xattr:ignore system acls = yes  
-      acl_xattr:default acl style = windows  
+     # Windows ACLs  
+       acl_xattr:ignore system acls = yes  
+       acl_xattr:default acl style = windows  
   
       # Activation of Windows ACL support  
-      vfs objects = dfs_samba4, acl_xattr  
-      map acl inherit = yes  
-      store dos attributes = yes  
+       vfs objects = dfs_samba4, acl_xattr  
+       map acl inherit = yes  
+       store dos attributes = yes  
      
 ```  
   
