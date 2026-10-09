@@ -312,16 +312,16 @@ Save as `installing-or-updating-software.bat`
   
 Delete "New Text Document.txt".  
   
-### 5.5.2 Create 2 GPO.  
-  
-#### 5.5.2.1 Installing or updating software.  
-  
+### 5.5.2 Create  GPO.  
+   
 Start button.  
-Windows administrative tools  
+Windows tools  
 Group Policy Management  
-  
 ```  
-    Group Policy Objects.  
+Forest:dw.learn.lan  
+Domains  
+  dw.learn.lan  
+     Group Policy Objects.  
        New.  
            Name : Installing or updating software  
   ```  
