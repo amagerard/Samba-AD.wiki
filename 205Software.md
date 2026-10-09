@@ -23,9 +23,9 @@ Only the domain administrator can modify or delete the script.
 The others execute or read the script.  
   
 This shared drive contains the offline sofware installations :  
-The letter is (R).  
+The letter is (S).  
 ```   
-(R)-software share  
+(S)-software share  
         |- data  folder  
                  java64b.exe  
         |- java folder
@@ -170,79 +170,34 @@ On the Windows Administrator computer.
  Change owner to "Authenticated Users"  
  Apply  
   
-Add  
+edit  
   
  Allow	 "Administrator"             "Full control"       "This folder,subfolders and files"  
  Allow   "System"                    "Full control"       "This folder,subfolders and files"  
+
+Add
  Allow   "Authenticated Users"       "Read & execute"     "This folder,subfolders and files"  
   ```  
  Don't forget to have "APPLY" and  "OK" before leaving.  
  Return several to Security to check that authenticated user permissions have not changed.  
   
 ## 5.3 Software shared folder content.  
-  
-These  folders are.  
+
+From computer with a domain administrator session.  
+Locate on the disk (S)Software.
+Create data and java folder.  
+
+### 5.3.1 "software(S)\data folder".  
+Download the Java files for offline use.  
 ```  
---  
-  |- data  folder  
-        acrordrdc_fr.exe  
-        filezilla64b.exe  
-        firefox64b.exe  
-        googlechrome64b.exe  
-        java64b.exe  
-        vlc64b.exe  
-  |- data-save folder  
-       AcroRdrDC2300320215_fr_FR.exe  
-  |- java folder  
-        install_java.ps1  
-         uninstall_java.ps1  
-   |- ms_office_pro_x64_2024  
-         |- Office  
-             |-Data  
-                |-16.0.17932.20842  
-                  v64b  
-                  v64_16.0.17932.20842.cab  
-       setup.exe  
-       MSOffice_Pro_2024_FR.xml  
-    |- ms_office_visio_pro_x64_2024  
-         |- Office  
-            |-Data  
-               |- 16.0.17932.20842  
-                  v64b  
-                  v64_16.0.17932.20842.cab  
-          setup.exe  
-          Visio_FR.xml  
-install_logiciel.ps1  
-install-firefox64b.ps1  
-install-googlechrome64b.ps1  
-install-filezilla64b.ps1  
-install-vlc64b.ps1  
-install_office_pro_2024-64b.ps1  
-variables.psm1  
-```  
-### 5.3.1 Data  
-These are the offline files.  
-```  
-Acrordrdc  
-https://get.adobe.com/fr/reader/enterprise/  
-Filezilla  
-https://filezilla-project.org/download.php?show_all=1  
-Firefox  
-https://www.mozilla.org/fr/firefox/all/#product-desktop-release  
-GoogleChrome  
-https://www.google.com/chrome/?system=true&standalone=1&platform=win64  
-Java  
 https://www.java.com/en/download/manual.jsp  
-vlc  
-https://www.videolan.org/vlc/index.fr.html  
 ```  
-I move these files in data-save.  
-I copy these files to data and rename them.  
+Copy this java file to "software(S)\data"  and rename as java64b.exe.  
 ### 5.3.2 Java.  
   
 Content of PowerShell scripts.  
-This file is located in `S:\java`.  
-uninstall_java.ps1  
+This file is located in `software(S)\java`.  
+Edit `uninstall_java.ps1` with notepad.  
 ```  
 #uninstall Java  
 # Folder locate java  
@@ -255,8 +210,10 @@ gwmi Win32_Product -filter "name like 'Java%' AND vendor like 'Oracle%' AND not 
 #  
 ```  
 This file is located in `S:\java`.  
+Edit `install_java.ps1` with notepad.     
 ```  
-#Folder locate java  
+# install_java.ps1 
+# Locate Java folder
 # Add Network \\aoles.dw.learn.lan\software\ in the  path  
 $app_ini = $env:path  
 $app_ori = $env:path + ";"  
@@ -272,7 +229,7 @@ start-process -FilePath  java64b.exe -ArgumentList /s  -wait
 $env:path = $app_ini  
 ```  
 ## 5.4 Powershell Scripts.  
-These files are located in `S:\`.  
+These files are located in `(S)software`.  
   
 install-acrobat_reader64b.ps1  
 ```  
