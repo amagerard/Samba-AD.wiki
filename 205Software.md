@@ -58,17 +58,17 @@ Example Uuid = c673a272-c3fc-4e8d-b85c-532d333b3a0c
 ```  
 `blkid`  
 ```  
-dev/vdb1: LABEL="software" UUID="8f424e61-efb2-490b-b387-01a0e41651dd" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="3fae390f-824a-4087-b0cb-1df6ae1b73e3"  
+dev/vdb1: LABEL="software" UUID="c6b47006-d28c-411f-850a-83c865370eb7" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="d594d18d-8af4-4ea2-805e-3275ab22390c"  
 ```  
 Mount and fstab.  
 Need `/home/software`  
 `mkdir  /home/software`  
 Fstab.  
 `vi /etc/fstab`  
-Add these lines.  
+Add these lines and modify your disk's UUID.   
 ```  
 ## external software  
-UUID=c673a272-c3fc-4e8d-b85c-532d333b3a0c /home/software  ext4   defaults,acl,user_xattr,barrier=1   1 2  
+UUID=c6b47006-d28c-411f-850a-83c865370eb7 /home/software  ext4   defaults,acl,user_xattr,barrier=1   1 2  
 ```  
 `systemctl daemon-reload`  
 `mount /dev/vdb1`  
