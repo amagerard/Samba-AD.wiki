@@ -11,35 +11,42 @@
   
   
 # 5. Software sharing folder.  
-  
+
+The purpose of this share is to:
+- store the Java installation Powershell script,
+- deploy Java to all computers via GPO.  
+
+This offline software will be installed or updated when starting computers.  
+
 Powershell scripts are created from a domain administrator session computer.  
+Only the domain administrator can modify or delete the script.  
+The others execute or read the script.  
   
 This shared drive contains the offline sofware installations :  
-- Firefox  
-- Google Chrome  
-- Java 64b  
-- Acrobat Reader  
-- Vlc  
-- Office Pro 2024 LTSC  
-- Visio  Pro 2024 LTSC  
-  
-These offline software will be installed or updated when starting computers.  
-This will be done using several GPO.  
-  
-The format of the disc will be ext4  
-His name is software.  
-Share  need a 50G disk space.  
-Share is installed on another hard disk.  
+The letter is (R).  
+```   
+(R)-software share  
+        |- data  folder  
+                 java64b.exe  
+        |- java folder
+                 install_java.ps1
+                 uninstall_java.ps1
+ install_logiciel.ps1
+ variables.psm1
+```  
+Software share  is installed on another hard disk.  
+The format of the disc will be ext4.  
+Software share  need a 10G disk space.  
 In the setting  of the Aoles VM, you will have 2 discs.  
 - Disk1 40G ( Ex TemplateVM)  Provisonned.  
-- Disk2 50G (software) Preallocated.  
+- Disk2 10G (software) Preallocated.  
   
-## 5.1  Install Disk 50G.  
+## 5.1  Install Disk 10G.  
 Reminder: Gnome is installed.  
 This hypervisor is Proxmox.  
   
 Go to Utilities and run  Disk.  
-Format the new 50GB disk as EXT4 and name it "software".  
+Format the new 10GB disk as EXT4 and name it "software".  
 ```  
 Partition: GPT  
 Format: Ext4  
