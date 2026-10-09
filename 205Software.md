@@ -304,20 +304,12 @@ or
   
 Right click.  
 New Text Document.  
+Edit "New Text Document.txt" with notepad. 
 write this line.  
 `powershell -executionpolicy bypass -file \\thot.dw.learn.lan\software\install_logiciel.ps1`  
-Save as in this folder..  
-`installing-or-updating-software.bat`  
-Add  
-Right click.  
-New Text Document.  
-write this line.  
-`powershell -executionpolicy bypass -file \\thot.dw.learn.lan\software\install_office_pro_2024-64b.ps1`  
-Save as in this folder.  
-`installing-office-pro-2024-64b.bat`  
+Save as `installing-or-updating-software.bat`  
   
 Delete "New Text Document.txt".  
-  
   
 ### 5.5.2 Create 2 GPO.  
   
