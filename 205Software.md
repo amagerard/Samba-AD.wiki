@@ -45,6 +45,8 @@ In the setting  of the Aoles VM, you will have 2 discs.
 Reminder: Gnome is installed.  
 This hypervisor is Proxmox.  
   
+Server Aoles.  
+Log in to a user session with Gnomeshell.  
 Go to Utilities and run  Disk.  
 Format the new 10GB disk as EXT4 and name it "software".  
 ```  
