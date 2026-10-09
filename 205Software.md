@@ -97,12 +97,12 @@ Add these line before `[sysvol]`.
         guest ok = no  
 ```  
   
-The software will be installed when the computers start up.  
+ 
 Permissions on the "software" share will be the same as those on the "sysvol" shares.  
   
 Give the right ACL for the Software folder.  
 These ACLS come from  samba ad thot server  `/var/lib/samba/sysvol`.  
-Read `getfacl /var/lib/samba/sysvol`  
+Read  from thot server : `getfacl /var/lib/samba/sysvol`  
   
   
 `cd /home`  
