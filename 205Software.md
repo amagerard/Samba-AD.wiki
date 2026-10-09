@@ -82,7 +82,7 @@ Restart the server.
 Example: `/home/software`   for our sharing.  
   
 Add privileges for « Domain Admins ».  
-net rpc rights grant "DW.LEARN\Domain Admins" SeDiskOperatorPrivilege -U "DW.LEARN\administrator"  
+`net rpc rights grant "DW.LEARN\Domain Admins" SeDiskOperatorPrivilege -U "DW.LEARN\administrator"`  
   
 Edit smb.conf.  
 `vi /etc/samba/smb.conf`  
