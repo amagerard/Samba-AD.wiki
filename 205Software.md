@@ -54,7 +54,7 @@ Partition: GPT
 Format: Ext4  
 Name and label: software  
 Information: Note Uuid  
-Example Uuid = c673a272-c3fc-4e8d-b85c-532d333b3a0c  
+Example Uuid = c6b47006-d28c-411f-850a-83c865370eb7  
 ```  
 `blkid`  
 ```  
