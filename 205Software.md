@@ -198,7 +198,7 @@ Copy this java file to "software(S)\data"  and rename as java64b.exe.
   
 Content of PowerShell scripts.  
 This file is located in `software(S)\java`.  
-Edit `uninstall_java.ps1` with notepad.  
+1- Edit `uninstall_java.ps1` with notepad.  
 ```  
 #uninstall Java  
 # Folder locate java  
@@ -211,7 +211,7 @@ gwmi Win32_Product -filter "name like 'Java%' AND vendor like 'Oracle%' AND not 
 #  
 ```  
 This file is located in `(S)software:\java`.  
-Edit `install_java.ps1` with notepad.     
+2- Edit `install_java.ps1` with notepad.     
 ```  
 # install_java.ps1 
 # Locate Java folder
@@ -233,7 +233,7 @@ $env:path = $app_ini
 
 These files are located in `(S)software`.  
 
-Edit `variables.psm1` with notepad.  
+1- Edit `variables.psm1` with notepad.  
 ```  
 #### ----------- Declaration variables -----------------------  
 #  
@@ -248,7 +248,7 @@ $Global:currentversionjava = '8.0.4910.10'
 
 This file is located in `(S)software`  
 
-Edit `install_logiciel.ps1` with notepad.  
+2- Edit `install_logiciel.ps1` with notepad.  
 ```  
 # february 22, 2024  
 # This script checks if the application exists  
