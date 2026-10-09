@@ -304,6 +304,7 @@ or
   
 Right click.  
 New Text Document.  
+
 Edit "New Text Document.txt" with notepad. 
 write this line.  
 `powershell -executionpolicy bypass -file \\thot.dw.learn.lan\software\install_logiciel.ps1`  
@@ -341,33 +342,5 @@ Group Policy Management
                            logon  
                                  Always wait for the network at computer startup and logon    enabled  
   ```  
-  
-#### 5.5.2.2 Installing or updating office.  
-  
-Start button.  
-Windows administrative tools  
-Group Policy Management  
-  
-```  
-    Group Policy Objects.  
-       New.  
-           Name : Installing or updating office  
-  ```  
-  Edit  
-  ```  
-  Computer configuration  
-        Policies  
-            Windows settings  
-                 Scripts(Startup/Shudown)  
-                     Startup  
-                        Add  
-                        \\dw.learn.lan\netlogon\installing-office-pro-2024-64b.bat  
-            Administrative templates  
-                     Network  
-                           Lanman Workstation  
-                               enable insecure guest logons       disabled  
-                     System  
-                           logon  
-                                 Always wait for the network at computer startup and logon    enabled  
-  ```  
+
   
