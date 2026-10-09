@@ -209,7 +209,7 @@ $dir_reseau="\\aoles.dw.learn.lan\software"
 gwmi Win32_Product -filter "name like 'Java%' AND vendor like 'Oracle%' AND not version = '$versionjava1'  AND not version = '$versionjava2' " | % { $_.Uninstall() }  
 #  
 ```  
-This file is located in `S:\java`.  
+This file is located in `(S)software:\java`.  
 Edit `install_java.ps1` with notepad.     
 ```  
 # install_java.ps1 
