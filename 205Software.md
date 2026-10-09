@@ -240,7 +240,7 @@ These files are located in `(S)software`.
 # Date oct 9, 2026  
 #  
 #  
-### Java - to update in data and data-save  
+### Java - to update in data  
 # java last update  
 $Global:currentversionjava = '8.0.5030.1'  
 ##  
