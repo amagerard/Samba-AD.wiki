@@ -184,7 +184,7 @@ Add
 ## 5.3 Software shared folder content.  
 
 From computer with a domain administrator session.  
-Locate on the disk (S)Software.
+Locate on the disk (S)Software.  
 Create data and java folder.  
 
 ### 5.3.1 "software(S)\data folder".  
