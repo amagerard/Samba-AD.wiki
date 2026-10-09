@@ -147,7 +147,7 @@ Restart samba service.
 `systemctl  restart samba`  
   
   
- ### 5.2.3  Give good right on software sharing folder.  
+ ### 5.2.1  Give good right on software sharing folder.  
  Be careful, you will make the parameters on RedHat and also on Windows.  
   
 Log in to the Windows computer as dw.learn\administrator.  
