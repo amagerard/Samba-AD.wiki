@@ -179,21 +179,22 @@ Add
  Allow   "Authenticated Users"       "Read & execute"     "This folder,subfolders and files"  
   ```  
  Don't forget to have "APPLY" and  "OK" before leaving.  
- Return several to Security to check that authenticated user permissions have not changed.  
-  
+   
 ## 5.3 Software shared folder content.  
 
 From computer with a domain administrator session.  
 Locate on the disk (S)Software.  
-Create data and java folder.  
+Create `data` and `java` folder.  
 
 ### 5.3.1 "software(S)\data folder".  
+
 Download the Java files for offline use.  
 ```  
 https://www.java.com/en/download/manual.jsp  
 ```  
 Copy this java file to "software(S)\data"  and rename as java64b.exe.  
-### 5.3.2 Java.  
+
+### 5.3.2 Java Powershell script.    
   
 Content of PowerShell scripts.  
 This file is located in `software(S)\java`.  
@@ -228,10 +229,11 @@ Start-Sleep -s 10
 start-process -FilePath  java64b.exe -ArgumentList /s  -wait  
 $env:path = $app_ini  
 ```  
-## 5.4 Powershell Scripts.  
+## 5.4 Install Powershell Scripts.  
+
 These files are located in `(S)software`.  
 
-edit `variables.psm1` with notepad.  
+Edit `variables.psm1` with notepad.  
 ```  
 #### ----------- Declaration variables -----------------------  
 #  
@@ -243,7 +245,9 @@ edit `variables.psm1` with notepad.
 $Global:currentversionjava = '8.0.4910.10'  
 ##  
 ```  
+
 This file is located in `(S)software`  
+
 Edit `install_logiciel.ps1` with notepad.  
 ```  
 # february 22, 2024  
