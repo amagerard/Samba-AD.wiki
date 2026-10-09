@@ -305,7 +305,7 @@ or
 Right click.  
 New Text Document.  
 
-Edit "New Text Document.txt" with notepad. 
+Edit "New Text Document.txt" with notepad.   
 write this line.  
 `powershell -executionpolicy bypass -file \\thot.dw.learn.lan\software\install_logiciel.ps1`  
 Save as `installing-or-updating-software.bat`  
