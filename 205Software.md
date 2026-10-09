@@ -242,7 +242,7 @@ These files are located in `(S)software`.
 #  
 ### Java - to update in data and data-save  
 # java last update  
-$Global:currentversionjava = '8.0.4910.10'  
+$Global:currentversionjava = '8.0.5030.1'  
 ##  
 ```  
 
@@ -307,7 +307,7 @@ New Text Document.
 
 Edit "New Text Document.txt" with notepad.   
 write this line.  
-`powershell -executionpolicy bypass -file \\thot.dw.learn.lan\software\install_logiciel.ps1`  
+`powershell -executionpolicy bypass -file \\aoles.dw.learn.lan\software\install_logiciel.ps1`  
 Save as `installing-or-updating-software.bat`  
   
 Delete "New Text Document.txt".  
@@ -342,5 +342,22 @@ Domains
                            logon  
                                  Always wait for the network at computer startup and logon    enabled  
   ```  
+### 5.5.3 Apply GPO.  
+    Groupe Policy Management.  
+    Locate an Organizational Unit with the computers.  
+    Right Click.  
+    Link an Existing GPO.   
+    Select `installing-or-updating-software.bat`  
+    
+    Open Console cmd 
+    Tape `gpupdate /force`  
+
+    Restart Computers.    
+
+
+  
+
+
+     
 
   
