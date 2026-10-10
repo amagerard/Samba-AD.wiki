@@ -34,7 +34,7 @@ This hypervisor is Proxmox.
 Server Aoles.  
 Log in to a user session with Gnomeshell.  
 Go to Apps - Utilities and run  Disk.  
-Format the new 20GB disk as EXT4 and name it "users".  
+Format the new 10GB disk as EXT4 and name it "users".  
 ```  
 Partition: GPT  
 Format: Ext4  
