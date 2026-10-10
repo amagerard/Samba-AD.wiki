@@ -9,7 +9,7 @@
 |[05- Software](./205Software)|06- UsersShare||[08 -UsbStorage](./208UsbStorage)|  
  ||[10- GnomeShell](./210GnomeShell)|[11- TroubleShoots](./211Troubleshoots)|[12- Selinux](./212Selinux) |  
   
-# 6. UsersShare.  
+# 6. Users share.  
 This disk contains :  
 - Personal  sharing  for each  users.  
    
@@ -40,11 +40,11 @@ Partition: GPT
 Format: Ext4  
 Name and label: users  
 Information: Note Uuid  
-Example Uuid = 5d26de1c-67db-4fa2-a632-888cf6d3f675  
+Example Uuid = 71763875-898f-4645-a389-2f9dcc684b33  
 ```  
 `blkid`  
 ```  
-/dev/vdc1: LABEL="users" UUID="5d26de1c-67db-4fa2-a632-888cf6d3f675" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="9b83887e-eb1b-4d4d-81b6-03f3714bbf85"  
+/dev/vdc1: LABEL="users" UUID="71763875-898f-4645-a389-2f9dcc684b33" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="1770c555-b922-48a6-b672-a753f7b7f8c5"
 ```  
 Mount and fstab.  
 Need `/home/users`  
@@ -54,7 +54,7 @@ Fstab.
 Add these lines.  
 ```  
 ## external users  
-UUID=5d26de1c-67db-4fa2-a632-888cf6d3f675  /home/users  ext4   defaults,acl,user_xattr,barrier=1   1 2  
+UUID=71763875-898f-4645-a389-2f9dcc684b33 /home/users  ext4   defaults,acl,user_xattr,barrier=1   1 2  
 ```  
 `systemctl daemon-reload`  
 `mount /dev/vdc1`  
@@ -86,8 +86,6 @@ Add these line before `[sysvol]`.
 ```  
 # Sharing name  
 [Personal]  
-        # Sharing commentary  
-        comment = Personal Sharing folder  
         # Sharing path  
         path = /home/users/Personal  
         #  
@@ -131,7 +129,7 @@ setfacl -d -m o::--- $myfolder
 Restart samba service.  
 `systemctl restart samba`  
   
- ## 6.3  Give good right on Personal and Brother share.  
+ ## 6.3  Give good right on Personal share.  
   
 Check users share.  
 From a computer joined to dw.learn.lan domain.  
@@ -150,10 +148,13 @@ Right click on the network with letter U.
  Disable the inheritance  (You should see "Enable inheritance").  
  Change owner to "Authenticated Users"  
  Apply  
- Add  
+Select Administrator(DW.lEARN\Administrator)
+Remove
+Edit 
+Allow   "System"             "Full control"  "This folder,subfolders and files "  
+Add  
  Select a principal  
  Allow  "Authenticated Users"  "Write"        "This folder only"  
- Allow   "System"             "Full control"  "This folder,subfolders and files "  
  Allow   "Creator Owner"      "Full control"   "subfolders and files only"  
  Allow   "Domain Admins (DW.LEARN\Domain Admins) "Full control" "This folder,subfolders and files "  
  ```  
@@ -165,7 +166,7 @@ Right click on the network with letter U.
  Open a session with administrator.  
   
 Start button.  
-Windows administrative tools  
+Windows tools  
 Group Policy Management  
 Forest.dw.learn.lan  
 Domains  
@@ -177,7 +178,7 @@ dw.learn.lan
 ```  
   
 ```  
- Name : Automatic creation folders for user .  
+ Name : Automatic creation folder for user .  
  Edit  
  User Configuration  
   Preferences  
@@ -192,7 +193,7 @@ dw.learn.lan
         Drive Maps  
               New Mapped Drive  
               Action: Replace  
-              Path: \\aoles.dw.learn.lan\Personal\%LogonUser%  
+              Location: \\aoles.dw.learn.lan\Personal\%LogonUser%  
               Reconnect: (yes)  
               Label as : PERSONAL_FOLDER  
               Use : (Letter U)  
@@ -218,8 +219,18 @@ dw.learn.lan
  Open Active Directory Users and Computer.  
  I advise you to create one Organizational Unit to put your users there.  
   
- Group Policy Management.  
+Group Policy Management.  
+Select the organizational unit you created for your users.   
+Right Click.  
+Link an Existing GPO...  
+Select "Automatic creation folder for user".  
+
  Apply your GPO on Organizational Unit.  
   
-Open a console in administrator mode.  
- `gpupdate /force `  
+Open a console .  
+`gpupdate /force `  
+
+from a computer in the domain.  
+Log in to a user session.   
+Do it again a second time.  
+
