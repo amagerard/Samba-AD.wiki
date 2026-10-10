@@ -14,6 +14,8 @@
 ## October 8,2026 Samba-tool.
 Do not use `samba-tool dbcheck --cross-ncs --fix --yes` command.   
 You will still encouters errors.  
+
+
   
  ## July 27, 2026 Demote RodcServer.  
 A crash of the RODC server results in the loss of user UIDs and group GIDs.  
