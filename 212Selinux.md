@@ -7,7 +7,7 @@
 |[01- Network](./201Network)|[02- RodcServer](./202RodcServer)|[03- Settings](./203Settings)||  
 |:---|:---|:---|:---|  
 |[05- Software](./205Software)|[06- UsersShare](./206UsersShare)|||  
-|[10- GnomeShell](./210GnomeShell)|[11- TroubleShoots](./211Troubleshoots)|12- Selinux|| 
+||[10- GnomeShell](./210GnomeShell)|[11- TroubleShoots](./211Troubleshoots)|12- Selinux|| 
   
   
 # 12. Selinux.  
