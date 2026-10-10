@@ -159,8 +159,7 @@ Add
  Allow   "Domain Admins (DW.LEARN\Domain Admins) "Full control" "This folder,subfolders and files "  
  ```  
  Don't forget to have "APPLY" and "OK"  before leaving.  
- Return several to Security to check that authenticated user permissions have not changed.  
- 
+  
  ## 6.4  Create a new GPO.  
  You must install the RSAT on your computer.  
  Open a session with administrator.  
