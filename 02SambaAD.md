@@ -451,7 +451,7 @@ tis-sysvolacl does not restore the correct permissions on the PolicyDefinitions 
 On the secondary server.  
 Change own PolicyDefinitions.  
 `cd /var/lib/samba/sysvol/dw.learn.lan/Policies/`  
-`chown -R "DW.LEARN\domain admins:DW.LEARN\domain admins" PolicyDefinitions`  
+`chown -R "root:BUILTIN\administrators" PolicyDefinitions`  
  
 5- Edit a gpo.  
 Open group policy management editor.  
