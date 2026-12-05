@@ -5,12 +5,12 @@
 |[01- Network](./01Network)|[02- SambaAD ](./02SambaAD)|[03- PdnsRecursor](./03PdnsRecursor)|[04- Settings](./04Settings)|[05- Maintenance](./05Maintenance)|  
 |:---|:---|:---|:---|:---|  
 |[06- SecondaryAD](./06SecondaryAD)|[07- Samba-tool](./07Samba-tool)|[08- Selinux](./08Selinux)|[09- GnomeShell](./09GnomeShell)|[10- Troubleshoots](./10Troubleshoots)|  
- 
+
   
 ### RedHat10/RodcServer.  
-|[01- Network](./201Network)|[02- RodcServer](./202RodcServer)|[03- Settings](./203Settings)||  
+ 
+|[01- Network](./201Network)|[02- RodcServer](./202RodcServer)|[03- Settings](./203Settings)|[05- Software](./205Software)|   
 |:---|:---|:---|:---|  
-|[05- Software](./205Software)|[06- UsersShare](./206UsersShare)|||  
-||[10- GnomeShell](./210GnomeShell)|[11- TroubleShoots](./211Troubleshoots)|[12- Selinux](./212Selinux) |  
+|[06- UsersShare](./206UsersShare)|[10- GnomeShell](./210GnomeShell)|[11- TroubleShoots](./211Troubleshoots)|[12- Selinux](./212Selinux)|
   
 
