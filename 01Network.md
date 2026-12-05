@@ -50,7 +50,7 @@ networking=yes
 HOSTNAME=thot.dw.learn.lan  
 ```  
   
-Change Network.  
+Modify the Network.  
 Example:  
 IP: `192.168.40.47/24`  
 Gateway: `192.168.40.254`  
