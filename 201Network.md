@@ -53,7 +53,7 @@ networking=yes
 HOSTNAME=aoles.dw.learn.lan  
 ```  
   
-Change Network.  
+Modify the Network.  
 Example:  
 IP: 192.168.60.49/24  
 Gateway: 192.168.60.254  
