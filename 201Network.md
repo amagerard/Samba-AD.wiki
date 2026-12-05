@@ -24,7 +24,8 @@ This computer must be joined to the domain.
   
   
 For this example.  
-The RODC server is not located on the same network as the domain controllers.  
+The RODC server is not on the same network as the domain controllers.  
+
 
 Name FileServer: `aoles.dw.learn.lan`  
 Ip AD server: `192.168.60.49/24`  
