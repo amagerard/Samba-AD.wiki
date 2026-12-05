@@ -22,7 +22,7 @@ Selinux must be and will always be  "permissive".
 ```  
   
 __Important__.  
-You need a Windows 11 Pro to administer SambaAD.  
+You need Windows 11 Pro to administer SambaAD.  
 This computer must be joined to the domain.   
   
 For this example.  
