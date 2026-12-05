@@ -20,7 +20,7 @@ Selinux must be and will always be  "permissive".
   
 __Important__.  
 You need a Windows 11 Pro computer to administer FileServer.  
-This computer must be integrated into the domain.  
+This computer must be joined to the domain.  
   
   
 For this example.  
