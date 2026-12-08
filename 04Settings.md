@@ -1,4 +1,5 @@
 [HOME](../../TemplateVM/wiki/home)  
+[Return to FreeRadius](../../FreeRadius/wiki/407InstanceFreeRadiusAD)  
   
 [Return to SambAD](./home)  
   
@@ -6,13 +7,13 @@
 |[01- Network](./01Network)|[02- SambaAD ](./02SambaAD)|[03- PdnsRecursor](./03PdnsRecursor)|04- Settings|[05- Maintenance](./05Maintenance)|  
 |:---|:---|:---|:---|:---|  
 |[06- SecondaryAD](./06SecondaryAD)|[07- Samba-tool](./07Samba-tool)|[08- Selinux](./08Selinux)|[09- GnomeShell](./09GnomeShell)|[10- Troubleshoots](./10Troubleshoots)|  
-
+  
   
   
 # 4. Settings.  
 ## 4.1 Disable winbind.  
 `systemctl mask winbind`  
- 
+  
 ## 4.2 Security.  
 `https://samba.tranquil.it/doc/en/samba_advanced_methods/samba_active_directory_higher_security_tips.html`  
 ### 4.2.1 Disable null session connections.  
@@ -54,10 +55,12 @@ ntlm auth = mschapv2-and-ntlmv2-only
 ### 4.2.5 Replace the certificate with a certificate validated by your Organization.  
 I need:  
   
-/etc/ssl/private/CA-ecc.key (to be created).  
-/etc/ssl/certs/CA-ecc.crt   (to be created ).  
+/etc/ssl/private/CA-dw-learn-ecc.key (to be created).  
+/etc/ssl/certs/CA-dw-learn-ecc.crt   (to be created ).  
 /etc/ssl/private/thot-ecc.key (to be created).  
 /etc/ssl/certs/thot-ecc.crt (to be created).  
+  
+If a FreeRADIUS server is joined to the domain, the domain controller and the FreeRADIUS server share the same certificate authority.  
   
 This domain is : `dw.learn.lan`  
   
@@ -104,12 +107,15 @@ DNS.1 = dns.dw.learn.lan
 ```  
 IP.1 is the IP address of `dns.dw.learn.lan`.  
   
-Generate  CA-ecc.key and CA-ecc.crt.  
-`openssl ecparam -name prime256v1 -genkey -noout -out /etc/ssl/private/CA-ecc.key`  
-`openssl req -x509 -new -key /etc/pki/tls/private/CA-ecc.key  -sha256 -days 1430  -out /etc/pki/tls/certs/CA-ecc.crt  -extensions 'v3_ca' -config /etc/pki/tls/authority.conf`  
+Add dns.dw.learn.lan cname thot.dw.learn.lan to the Samba AD DNS settings.  
+`samba-tool dns add 192.168.40.47 dw.learn.lan  dns.dw.learn.lan  CNAME thot.dw.learn.lan  -U administrator`  
+  
+Generate  CA-dw-learn-ecc.key and CA-dw-learn-ecc.crt.  
+`openssl ecparam -name prime256v1 -genkey -noout -out /etc/ssl/private/CA-dw-learn-ecc.key`  
+`openssl req -x509 -new -key /etc/pki/tls/private/CA-dw-learn-ecc.key  -sha256 -days 1430  -out /etc/pki/tls/certs/CA-dw-learn-ecc.crt  -extensions 'v3_ca' -config /etc/pki/tls/authority.conf`  
   
 Check CA.  
-`openssl x509 -in /etc/ssl/certs/CA-ecc.crt  -text -noout`  
+`openssl x509 -in /etc/ssl/certs/CA-dw-learn-ecc.crt  -text -noout`  
 ```  
 X509v3 Basic Constraints: critical  
                 CA:TRUE  
@@ -120,9 +126,20 @@ X509v3 Authority Key Identifier:
 ```  
   
 ```  
-chmod 400 /etc/ssl/private/CA-ecc.key  
-chmod 400 /etc/ssl/certs/CA-ecc.crt  
+chmod 400 /etc/ssl/private/CA-dw-learn-ecc.key  
+chmod 400 /etc/ssl/certs/CA-dw-learn-ecc.crt  
 ```  
+  
+Modify the private key and the certificate authority (CA) certificate in the openssl.cnf file.  
+`cp  /etc/pki/tls/openssl.cnf_ecc  /etc/pki/tls/openssl.cnf_dw-learn-ecc`  
+`vi /etc/pki/tls/openssl.cnf_dw-learn-ecc`  
+```  
+certificate     = $dir/certs/CA-dw-learn-ecc.crt  # The CA certificate  
+private_key     = $dir/private/CA-dw-learn-ecc.key  # The private key  
+```  
+copy "openssl.cnf_radius-ecc" and overwrite "openssl.cnf".  
+` cp /etc/pki/tls/openssl.cnf_dw-learn-ecc   /etc/pki/tls/openssl.cnf`  
+  
   
 __Server Self-signed certificate__.  
 Generate private key.  
@@ -139,9 +156,6 @@ Common Name (eg, your name or your server's hostname) []:thot.dw.learn.lan
 Email Address []:support@dw.learn.lan  
 ```  
 __Generate SSL certificate with self signed CA__.  
-[See chapter 6.2.2.2: Server configuration for future CSR requests for the settings of the openssl.cnf file.](../../TemplateVM/wiki/106Certificates)  
-
-`cp /etc/pki/tls/openssl.cnf_ecc  /etc/pki/tls/openssl.cnf`  
   
 `openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/thot-ecc.crt -in /etc/ssl/certs/thot-ecc.csr`  
   
@@ -158,7 +172,7 @@ Add in smb.conf.
 tls enabled = yes  
 tls keyfile = /etc/pki/tls/private/thot-ecc.key  
 tls certfile = /etc/pki/tls/certs/thot-ecc.crt  
-tls cafile = /etc/pki/tls/certs/CA-ecc.crt  
+tls cafile = /etc/pki/tls/certs/CA-dw-learn-ecc.crt  
 ```  
   
 ### 4.2.6 Generate additional password hashes.  
@@ -187,7 +201,7 @@ Reconfigure the firewall.
 ```  
 [SRVADS]  
 title=SRVADS  
-description=Firewall access srvads 
+description=Firewall access srvads  
 ports=88,135,389,445,464,636,3268,3269,50000:50500/tcp|88,389,464/udp  
 ```  
 Delete SRVADS.  
@@ -448,30 +462,24 @@ vfs objects = dfs_samba4, acl_xattr, full_audit
 read only = No  
 ```  
 `systemctl restart samba`  
-
-## 4.6 Idmap config range.   
-In a Samba Active Directory (AD) setup,   
+  
+## 4.6 Idmap config range.  
+In a Samba Active Directory (AD) setup,  
 you must never set idmap config parameters on an Active Directory Domain Controller (DC),  
 because a Samba DC manages its own internal database and handles ID mapping natively.  
-`https://wiki.samba.org/index.php/Idmap_config_ad`   
-
+`https://wiki.samba.org/index.php/Idmap_config_ad`  
+  
 However, I am encountering an error message related to Samba when starting the domain controller.  
 It might be a bug in version 4.25.  
-
-My solution is to set the default backend for generic domains in the smb.conf file.   
-
+  
+My solution is to set the default backend for generic domains in the smb.conf file.  
+  
 If you don't get an error message when starting Samba, you don't need to do this.  
-
+  
 `vi /etc/samba/smb.conf`  
 ```  
-[global]
-# Default backend (usually tdb) for the generic domain (*) and BUILTIN objects
-       idmap config * : backend = tdb
-       idmap config * : range = 3000000-9999999
-```   
-  
-
-
-
-  
-  
+[global]  
+# Default backend (usually tdb) for the generic domain (*) and BUILTIN objects  
+       idmap config * : backend = tdb  
+       idmap config * : range = 3000000-9999999  
+```  
