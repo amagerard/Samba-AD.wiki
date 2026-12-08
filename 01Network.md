@@ -1,12 +1,14 @@
 [HOME](../../TemplateVM/wiki/home)  
+[Return to FreeRadius](../../FreeRadius/wiki/407InstanceFreeRadiusAD)  
   
 [Return to SambAD](./home)  
+  
   
 ### RedHat10/sambaAD.  
 |01- Network|[02- SambaAD ](./02SambaAD)|[03- PdnsRecursor](./03PdnsRecursor)|[04- Settings](./04Settings)|[05- Maintenance](./05Maintenance)|  
 |:---|:---|:---|:---|:---|  
 |[06- SecondaryAD](./06SecondaryAD)|[07- Samba-tool](./07Samba-tool)|[08- Selinux](./08Selinux)|[09- GnomeShell](./09GnomeShell)|[10- Troubleshoots](./10Troubleshoots)|  
-
+  
   
   
   
@@ -22,8 +24,8 @@ Selinux must be and will always be  "permissive".
 ```  
   
 __Important__.  
-You need Windows 11 Pro to administer SambaAD.  
-This computer must be joined to the domain.   
+You need  Windows 11 Pro to administer SambaAD.  
+This computer must be joined to the domain.  
   
 For this example.  
 Name AD server: `thot.dw.learn.lan`  
@@ -50,7 +52,7 @@ networking=yes
 HOSTNAME=thot.dw.learn.lan  
 ```  
   
-Modify the Network.  
+Modify the network.  
 Example:  
 IP: `192.168.40.47/24`  
 Gateway: `192.168.40.254`  
@@ -69,9 +71,6 @@ Apply the new network configuration.
  `ifconfig eth0 0.0.0.0`  
  `systemctl restart NetworkManager`  
  `ifconfig eth0`  
-
-Restart the server.  
-`reboot`  
   
 Update.  
   
@@ -87,7 +86,7 @@ Add rules for firewall.
 [SRVADS]  
 title=SRVADS  
 description=Firewall access srvads  
-ports=88,135,389,445,464,636,3268,3269,50000:51000/tcp|88,389,464/udp  
+ports=88,135,389,445,464,636,3268,3269,49152:65535/tcp|88,389,464/udp  
   
 [MS-RPC]  
 title=MS-RPC  
