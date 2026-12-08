@@ -1,4 +1,5 @@
 [HOME](../../TemplateVM/wiki/home)  
+[Return to FreeRadius](../../FreeRadius/wiki/407InstanceFreeRadiusAD)  
   
 [Return to SambAD](./home)  
   
@@ -12,15 +13,24 @@
 If you have set up the Gnome PowerShell graphics interface.  
 See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
   
-Uninstalling GnomeShell.  
-Restart without the graphical interface.  
+Instead of uninstalling Gnome Shell you can only stop the GUI from launching.  
+  
 `systemctl set-default multi-user.target`  
 `reboot`  
   
- Before removing GnomeShell  you must install.  
-`dnf groupinstall  'Minimal Install'`  
-`dnf groupinstall  'Server'`  
   
-Remove GnomeShell.  
-`dnf groupremove  "Server with GUI"`  
+Disable web console.  
+`systemctl stop cockpit`  
+`systemctl disable --now  cockpit.socket`  
+`dnf remove  cockpit  cockpit-system cockpit-ws cockpit-storaged cockpit-podman `  
   
+  
+If you want to remove Gnome Shell.  
+ `dnf groupremove  'Server with GUI'`  
+  
+Before rebooting, check if the Minimal Install  and Server  groups are installed.  
+  
+`dnf group list --installed`  
+If the groups are not installed, you must reinstall them.  
+`dnf groupinstall  "Minimal Install"`  
+`dnf groupinstall "Server"`  
