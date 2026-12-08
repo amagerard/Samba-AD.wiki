@@ -386,7 +386,7 @@ with a local account (not from the domain).
 Each ADMX file corresponds to an administrative template.  
 You will need it for the Administrative Template in the GPOs.  
 The administrative templates differ depending on the OS versions of your client PCs.  
-Example for Windows 11 version 25H2.  
+Example for Windows 11 version 26H2.  
   
 1- Install msitools.  
 cd /tmp  
