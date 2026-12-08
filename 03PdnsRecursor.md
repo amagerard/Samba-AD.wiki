@@ -1,4 +1,5 @@
 [HOME](../../TemplateVM/wiki/home)  
+[Return to FreeRadius](../../FreeRadius/wiki/407InstanceFreeRadiusAD)  
   
 [Return to SambAD](./home)  
   
@@ -6,7 +7,7 @@
 |[01- Network](./01Network)|[02- SambaAD ](./02SambaAD)|03- PdnsRecursor|[04- Settings](./04Settings)|[05- Maintenance](./05Maintenance)|  
 |:---|:---|:---|:---|:---|  
 |[06- SecondaryAD](./06SecondaryAD)|[07- Samba-tool](./07Samba-tool)|[08- Selinux](./08Selinux)|[09- GnomeShell](./09GnomeShell)|[10- Troubleshoots](./10Troubleshoots)|  
-
+  
   
   
 # 3. Pdns-Recursor.  
@@ -38,30 +39,30 @@ It is possible to convert an old recursor.conf (pdns-recursor 4.8.9) configurati
   
 `cp /etc/pdns-recursor/recursor.conf  /etc/pdns-recursor/recursor.conf_ori`  
 `vi /etc/pdns-recursor/recursor.conf`  
-
+  
 Modify only the lines.  
-Pay attention to line indentation.   
-
+Pay attention to line indentation.  
+  
 ```  
-...  
+incoming:  
 ##### IP addresses to listen on, separated by spaces or commas. Also accepts ports.  
     listen:  
     - 127.0.0.1  
-...  
+  
 ##### port to listen on  
     port: 4343  
-...  
+  
 ######### SECTION recursor #########  
 recursor:  
-....  
- ##### Zones for which we forward queries with recursion bit, comma separated domain=ip pairs  
+  
+##### Zones for which we forward queries with recursion bit, comma separated domain=ip pairs  
    forward_zones_recurse:  
    - zone: .  
      recurse: true  
      forwarders:  
      - 192.168.90.41  
 ##### Sequence of ForwardingCatalogZone  
-...  
+  
 ```  
 `systemctl enable --now  pdns-recursor`  
   
